@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WILLIAM PRO | فريق المحترفين</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-dark: #9A7A30;
+      --bg-deep: #04060A;
+      --bg-mid: #080C12;
+      --bg-card: #0D1320;
+      --bg-card2: #111827;
+      --text-main: #F0EDE6;
+      --text-muted: #8A8F9B;
+      --accent-blue: #1A2A4A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(4, 6, 10, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+      transition: padding .3s;
+    }
+
+    nav.scrolled { padding: 12px 5%; }
+
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(14px, 2.5vw, 20px);
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: var(--bg-deep) !important;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      transition: opacity .2s !important;
+    }
+
+    .nav-cta:hover { opacity: .85; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: .3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(4,6,10,.97);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      transition: color .2s;
+    }
+
+    .mobile-menu a:hover { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 30%, rgba(201,168,76,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 60% at 80% 80%, rgba(26,42,74,.3) 0%, transparent 60%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-lines::before,
+    .hero-lines::after {
+      content: '';
+      position: absolute;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(201,168,76,.25), transparent);
+      animation: linePulse 4s ease-in-out infinite;
+    }
+
+    .hero-lines::before { left: 15%; animation-delay: 0s; }
+    .hero-lines::after  { right: 15%; animation-delay: 2s; }
+
+    @keyframes linePulse {
+      0%, 100% { opacity: .3; }
+      50%       { opacity: 1; }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(10px, 1.5vw, 13px);
+      letter-spacing: 6px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(38px, 8vw, 90px);
+      line-height: 1.05;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 40%, var(--gold) 70%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+    }
+
+    .hero-title .w { color: var(--gold); -webkit-text-fill-color: var(--gold); }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: clamp(15px, 2.5vw, 19px);
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-sub span { color: var(--gold-light); font-weight: 700; }
+
+    .hero-badge {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-light);
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .3; }
+    }
+
+    .hero-btns {
+      margin-top: 44px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+      color: #000;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: clamp(14px, 2vw, 17px);
+      padding: 16px 36px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 30px rgba(201,168,76,.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(201,168,76,.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--gold-light);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: clamp(14px, 2vw, 17px);
+      padding: 15px 34px;
+      border-radius: 6px;
+      border: 1px solid rgba(201,168,76,.5);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(201,168,76,.08);
+      border-color: var(--gold);
+    }
+
+    /* ── STATS ── */
+    #stats {
+      padding: 60px 5%;
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      border-top: 1px solid rgba(201,168,76,.1);
+      border-bottom: 1px solid rgba(201,168,76,.1);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 32px 16px;
+      border-right: 1px solid rgba(201,168,76,.12);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Orbitron', monospace;
+      font-size: 11px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .section-heading span { color: var(--gold-light); }
+
+    .section-line {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto 0;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 100px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 12px;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .about-logo-big {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .about-years {
+      font-size: 80px;
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      color: rgba(201,168,76,.08);
+      position: absolute;
+      bottom: -10px;
+      left: 20px;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .about-text h3 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .about-text h3 span { color: var(--gold-light); }
+
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 2;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .about-tag {
+      background: rgba(201,168,76,.08);
+      border: 1px solid rgba(201,168,76,.25);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* ── FEATURES ── */
+    #features {
+      padding: 100px 5%;
+      background: var(--bg-mid);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(201,168,76,.12);
+      border-radius: 12px;
+      padding: 36px 28px;
+      transition: border-color .3s, transform .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(201,168,76,.4);
+      transform: translateY(-4px);
+    }
+
+    .feature-card:hover::after { transform: scaleX(1); }
+
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    /* ── WHY US ── */
+    #why {
+      padding: 100px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: var(--bg-card);
+      border: 1px solid rgba(201,168,76,.1);
+      border-radius: 10px;
+      padding: 28px;
+      transition: border-color .2s;
+    }
+
+    .why-item:hover { border-color: rgba(201,168,76,.35); }
+
+    .why-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 28px;
+      font-weight: 900;
+      color: rgba(201,168,76,.25);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .why-content h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .why-content p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ── CTA BAND ── */
+    #cta {
+      padding: 100px 5%;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(26,42,74,.5) 0%, rgba(4,6,10,1) 50%, rgba(26,42,74,.3) 100%);
+      border-top: 1px solid rgba(201,168,76,.15);
+      border-bottom: 1px solid rgba(201,168,76,.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cta::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #cta h2 {
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 900;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    #cta h2 span { color: var(--gold-light); }
+
+    #cta p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+      position: relative;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews {
+      padding: 100px 5%;
+      background: var(--bg-deep);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      background: var(--bg-card2);
+      border: 1px solid rgba(201,168,76,.1);
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+      transition: border-color .3s, transform .3s;
+    }
+
+    .review-card:hover {
+      border-color: rgba(201,168,76,.3);
+      transform: translateY(-4px);
+    }
+
+    .review-quote {
+      font-size: 42px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 16px;
+      font-family: Georgia, serif;
+      opacity: .5;
+    }
+
+    .review-text {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 24px;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .review-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--accent-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .review-role {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── SOCIAL ── */
+    #social {
+      padding: 80px 5%;
+      text-align: center;
+      background: var(--bg-mid);
+      border-top: 1px solid rgba(201,168,76,.1);
+    }
+
+    .social-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .social-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid rgba(201,168,76,.15);
+      border-radius: 12px;
+      padding: 24px 32px;
+      min-width: 120px;
+      transition: border-color .2s, transform .2s, background .2s;
+      color: var(--text-muted);
+    }
+
+    .social-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      background: rgba(201,168,76,.05);
+      color: var(--gold-light);
+    }
+
+    .social-card svg {
+      width: 36px; height: 36px;
+      fill: currentColor;
+      transition: fill .2s;
+    }
+
+    .social-card span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid rgba(201,168,76,.15);
+      padding: 48px 5%;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .footer-line {
+      width: 40px; height: 1px;
+      background: rgba(201,168,76,.3);
+      margin: 20px auto;
+    }
+
+    /* ── SCROLL TOP ── */
+    #scrollTop {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      background: rgba(201,168,76,.15);
+      border: 1px solid rgba(201,168,76,.4);
+      color: var(--gold);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, background .2s;
+      z-index: 500;
+      text-decoration: none;
+    }
+
+    #scrollTop.visible { opacity: 1; pointer-events: all; }
+    #scrollTop:hover { background: rgba(201,168,76,.28); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid  { grid-template-columns: repeat(2, 1fr); }
+      .about-grid    { grid-template-columns: 1fr; }
+      .about-visual  { display: none; }
+      .stats-grid    { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item { border-bottom: 1px solid rgba(201,168,76,.12); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .features-grid { grid-template-columns: 1fr; }
+      .reviews-grid  { grid-template-columns: 1fr; }
+      .why-grid      { grid-template-columns: 1fr; }
+      .stats-grid    { grid-template-columns: repeat(2, 1fr); }
+      #hero { padding: 100px 5% 60px; }
+      .btn-primary, .btn-secondary { padding: 14px 24px; font-size: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">WILLIAM<span style="color:var(--gold)">PRO</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#features">خدماتنا</a></li>
+    <li><a href="#reviews">آراء الأعضاء</a></li>
+    <li><a href="#social">تواصل معنا</a></li>
+    <li><a href="https://t.me/wproo_5" target="_blank" class="nav-cta">انضم الآن</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="قائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about"    onclick="closeMobile()">من نحن</a>
+  <a href="#features" onclick="closeMobile()">خدماتنا</a>
+  <a href="#reviews"  onclick="closeMobile()">آراء الأعضاء</a>
+  <a href="#social"   onclick="closeMobile()">تواصل معنا</a>
+  <a href="https://t.me/wproo_5" target="_blank" style="color:var(--gold)">انضم الآن ←</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-eyebrow">فريق محترفون • منذ ٢٠١٦</div>
+
+  <h1 class="hero-title">WILLIAM<br>PRO</h1>
+
+  <p class="hero-sub">
+    نحن لسنا مجرد فريق — نحن <span>شركاؤك في النجاح</span>.<br>
+    خبرة ٨ سنوات في المجال تجعلنا خيارك الأول والأفضل.
+  </p>
+
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    متاحون الآن ومستعدون لخدمتك
+  </div>
+
+  <div class="hero-btns">
+    <a href="https://t.me/wproo_5" target="_blank" class="btn-primary">
+      ⚡ انضم إلينا الآن
+    </a>
+    <a href="https://wprooo.netlify.app/" target="_blank" class="btn-secondary">
+      🤖 احصل على البوت مجاناً
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">+8</div>
+      <div class="stat-label">سنوات خبرة</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">عضو راضٍ</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">دعم متواصل</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">ضمان الجودة</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-box">
+        <div class="about-logo-big">W·P·R·O</div>
+        <p style="color:var(--text-muted);font-size:14px;line-height:2;">
+          فريق محترف يجمع أفضل الكفاءات في المجال، نعمل بشغف وإتقان لنقدم لك أفضل تجربة ممكنة.
+        </p>
+        <div class="about-years">8</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h3>من نحن؟ <span>فريق WILLIAMPRO</span></h3>
+      <p>
+        نحن فريق WILLIAMPRO، مجموعة من المختصين المتمرسين الذين يعملون في هذا المجال منذ أكثر من <strong style="color:var(--gold-light)">٨ سنوات متواصلة</strong>. خلال هذه الرحلة، بنينا سمعتنا بالعمل الجاد والنتائج الحقيقية.
+      </p>
+      <p>
+        لسنا مجرد خدمة — نحن شركاؤك الحقيقيون في تحقيق أهدافك. كل عضو ينضم إلينا يحصل على دعم كامل وشامل يضمن له أفضل تجربة.
+      </p>
+      <div class="about-tags">
+        <span class="about-tag">✦ خبرة ٨ سنوات</span>
+        <span class="about-tag">✦ نتائج مضمونة</span>
+        <span class="about-tag">✦ دعم متكامل</span>
+        <span class="about-tag">✦ فريق محترف</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-title">
+    <div class="section-eyebrow">ما يميزنا</div>
+    <h2 class="section-heading">لماذا تختار <span>WILLIAMPRO</span>؟</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🏆</span>
+      <h3>خبرة لا مثيل لها</h3>
+      <p>أكثر من ٨ سنوات في المجال منحتنا خبرة عميقة وفهماً حقيقياً لما يحتاجه عملاؤنا لتحقيق النجاح.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <h3>سرعة وكفاءة</h3>
+      <p>نحن نعمل بسرعة ودقة عالية لضمان حصولك على ما تحتاجه في أسرع وقت ممكن دون المساس بالجودة.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🛡️</span>
+      <h3>ضمان الجودة</h3>
+      <p>كل ما نقدمه يمر بمعايير جودة صارمة. رضاك هو أولويتنا القصوى ولن نتوقف حتى تحقق أهدافك.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💬</span>
+      <h3>دعم ٢٤/٧</h3>
+      <p>فريقنا متاح على مدار الساعة، ٧ أيام في الأسبوع. لا تتردد في التواصل معنا في أي وقت تحتاجنا.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎯</span>
+      <h3>نتائج حقيقية</h3>
+      <p>لا وعود فارغة — فقط نتائج ملموسة وحقيقية يمكنك قياسها. مئات الأعضاء الراضين يشهدون على ذلك.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🤝</span>
+      <h3>مجتمع قوي</h3>
+      <p>بمجرد انضمامك لفريق WILLIAMPRO، تصبح جزءاً من مجتمع متكامل يدعم بعضه ويتشارك النجاح.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-title">
+    <div class="section-eyebrow">اختيارك الصح</div>
+    <h2 class="section-heading">نحن <span>خيارك الأفضل</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <div class="why-content">
+        <h4>فريق موثوق ومجرّب</h4>
+        <p>٨ سنوات من الثقة والمصداقية. اسمنا في السوق يتكلم عنا قبل أي كلام.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <div class="why-content">
+        <h4>خدمات حصرية ومتميزة</h4>
+        <p>ما تحصل عليه عندنا لن تجده في مكان آخر. خدمات مصممة خصيصاً لتحقيق أهدافك.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <div class="why-content">
+        <h4>أسعار تنافسية وعروض دورية</h4>
+        <p>أفضل جودة بأفضل أسعار. نقدم عروضاً حصرية لأعضائنا بشكل منتظم.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <div class="why-content">
+        <h4>بوت مجاني للأعضاء</h4>
+        <p>احصل على بوتنا الاحترافي مجاناً بمجرد انضمامك. أداة قوية ستغير طريقة عملك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta">
+  <h2>جاهز تبدأ رحلتك مع <span>WILLIAMPRO</span>؟</h2>
+  <p>لا تنتظر أكثر — انضم إلى مئات الأعضاء الراضين وابدأ تجربتك معنا اليوم.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;">
+    <a href="https://t.me/wproo_5" target="_blank" class="btn-primary" style="font-size:18px;padding:18px 48px;">
+      ⚡ انضم إلينا الآن
+    </a>
+    <a href="https://wprooo.netlify.app/" target="_blank" class="btn-secondary">
+      🤖 احصل على البوت مجاناً
+    </a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-title">
+    <div class="section-eyebrow">شهادات حقيقية</div>
+    <h2 class="section-heading">آراء <span>أعضائنا</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">صراحة من أفضل الفرق اللي تعاملت معها. الدعم سريع والنتائج واضحة من أول أسبوع. ما ندمت على قراري بالانضمام أبداً.</p>
+      <div class="review-author">
+        <div class="review-avatar">أ م</div>
+        <div>
+          <div class="review-name">أحمد المنصور</div>
+          <div class="review-role">عضو منذ ٢ سنوات</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">البوت المجاني وحده يستاهل الانضمام. ما توقعت إنهم يقدموا هل مستوى بهل سعر. فريق محترف بكل معنى الكلمة.</p>
+      <div class="review-author">
+        <div class="review-avatar">س خ</div>
+        <div>
+          <div class="review-name">سارة الخالد</div>
+          <div class="review-role">عضو منذ ١ سنة</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">جربت كتير من الفرق ومحد قدر يوصل لمستوى WILLIAMPRO. الاحترافية والخبرة واضحة في كل تعامل. أنصح الكل بالانضمام.</p>
+      <div class="review-author">
+        <div class="review-avatar">م ع</div>
+        <div>
+          <div class="review-name">محمد العمر</div>
+          <div class="review-role">عضو منذ ٣ سنوات</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">الدعم ٢٤/٧ مو مجرد كلام — جربته بنفسي الساعة ٣ الفجر وردوا عليّ خلال دقائق. هذا مستوى لا يصدق.</p>
+      <div class="review-author">
+        <div class="review-avatar">ع ر</div>
+        <div>
+          <div class="review-name">علي الرشيد</div>
+          <div class="review-role">عضو منذ ٦ أشهر</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">من أول يوم حسيت إني جزء من عيلة لا مجرد عميل. المجتمع قوي والجميع يساعد بعض. تجربة فريدة من نوعها.</p>
+      <div class="review-author">
+        <div class="review-avatar">ن ح</div>
+        <div>
+          <div class="review-name">نورة الحمدان</div>
+          <div class="review-role">عضو منذ ١ سنة</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">خبرة ٨ سنوات واضحة في كل تفصيلة. يعطوك حلول ما فكرت فيها. استثمار حقيقي في المستقبل مو مجرد خدمة عادية.</p>
+      <div class="review-author">
+        <div class="review-avatar">ك ز</div>
+        <div>
+          <div class="review-name">كريم الزيات</div>
+          <div class="review-role">عضو منذ ٤ سنوات</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="section-title">
+    <div class="section-eyebrow">كن على تواصل</div>
+    <h2 class="section-heading">تابعنا على <span>منصاتنا</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="social-grid">
+    <!-- YouTube -->
+    <a href="https://youtube.com/@wproo_5?si=Vtdt3jMx1uwLoNUk" target="_blank" class="social-card">
+      <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      <span>YouTube</span>
+    </a>
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@wproo_5" target="_blank" class="social-card">
+      <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      <span>TikTok</span>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/wproo_5?igsh=eWd3aXBiZGdxbmdng==" target="_blank" class="social-card">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      <span>Instagram</span>
+    </a>
+    <!-- Telegram -->
+    <a href="https://t.me/wprooo_5" target="_blank" class="social-card">
+      <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <span>Telegram</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">WILLIAM PRO</div>
+  <div class="footer-line"></div>
+  <p>© 2024 WILLIAMPRO — جميع الحقوق محفوظة</p>
+  <p style="margin-top:8px;">٨ سنوات من الاحتراف والتميز</p>
+</footer>
+
+<!-- SCROLL TOP -->
+<a href="#hero" id="scrollTop" aria-label="العودة للأعلى">↑</a>
+
+<script>
+  // NAV shrink on scroll
+  const nav = document.getElementById('mainNav');
+  const scrollBtn = document.getElementById('scrollTop');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.classList.add('scrolled');
+      scrollBtn.classList.add('visible');
+    } else {
+      nav.classList.remove('scrolled');
+      scrollBtn.classList.remove('visible');
+    }
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  // Counter animation
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const duration = 1800;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = (Number.isInteger(target)
+        ? Math.floor(ease * target)
+        : (ease * target).toFixed(0))
+        + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.stat-num');
+        const data = [
+          { val: 8,   suffix: '+' },
+          { val: 500, suffix: '+' },
+          { val: 24,  suffix: '/7' },
+          { val: 100, suffix: '%' },
+        ];
+        nums.forEach((el, i) => animateCounter(el, data[i].val, data[i].suffix));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  const statsSection = document.querySelector('#stats');
+  if (statsSection) observer.observe(statsSection);
+
+  // Scroll reveal
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .review-card, .why-item, .social-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease, border-color .3s, box-shadow .3s';
+    revealObserver.observe(el);
+  });
+</script>
+
+</body>
+</html>
